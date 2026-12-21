@@ -10,6 +10,7 @@ A minimal real-time local clock built with Next.js.
 - Supports automatic, light, dark, and OLED themes with a pure black background in OLED mode.
 - Remembers the selected theme on the device.
 - Displays only the clock in mobile landscape mode.
+- Offers a fullscreen view with the time and date. Click the display or press Escape to exit.
 - Includes a custom vector logo.
 
 ## Installation
@@ -37,6 +38,7 @@ app/
   layout.js           Page layout and metadata
   page.js             Clock and digit animation
   theme-switcher.js   Theme selector
+  display-controls.js  Theme and fullscreen controls
   globals.css         Styles and responsive layout
 public/
   logo.svg            Direct Live logo
@@ -47,3 +49,4 @@ The browser provides the device's local time and time zone. The automatic theme 
 ## License
 
 See [LICENSE](./LICENSE).
+

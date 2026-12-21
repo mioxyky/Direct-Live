@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import ThemeSwitcher from "./theme-switcher";
+import DisplayControls from "./display-controls";
 
 function RollingDigit({ digit }) {
   const [frame, setFrame] = useState({ digit, previous: null, step: 0 });
@@ -28,6 +28,7 @@ function RollingDigit({ digit }) {
 
 export default function Home() {
   const [now, setNow] = useState(null);
+  const [fullscreen, setFullscreen] = useState(false);
 
   useEffect(() => {
     const update = () => setNow(new Date());
@@ -36,6 +37,22 @@ export default function Home() {
     return () => clearInterval(timer);
   }, []);
 
+
+  useEffect(() => {
+    if (!fullscreen) return;
+    const onKey = (event) => {
+      if (event.key === "Escape") exitFullscreen();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [fullscreen]);
+
+  function exitFullscreen() {
+    if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+    setFullscreen(false);
+  }
   const time = now
     ? [now.getHours(), now.getMinutes(), now.getSeconds()].map(n => String(n).padStart(2, "0"))
     : ["--", "--", "--"];
@@ -45,12 +62,12 @@ export default function Home() {
   const zone = now && Intl.DateTimeFormat().resolvedOptions().timeZone;
 
   return (
-    <main className="page">
+    <main className={fullscreen ? "page is-fullscreen" : "page"} onClick={fullscreen ? exitFullscreen : undefined} title={fullscreen ? "Cliquer pour quitter le plein écran" : undefined}>
       <header className="brand">
         <img src="/logo.svg?v=2" alt="" width="42" height="42" />
         <span>Direct Live</span>
       </header>
-      <ThemeSwitcher />
+      <DisplayControls fullscreen={fullscreen} setFullscreen={setFullscreen} />
       <section className="clock" aria-label="Horloge locale">
         <div className="digits" role="timer" aria-label={time.join(":")}>
           {time.map((pair, index) => (
@@ -68,5 +85,6 @@ export default function Home() {
     </main>
   );
 }
+
 
 
