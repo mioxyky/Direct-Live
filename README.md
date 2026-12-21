@@ -1,6 +1,18 @@
-# Direct Live
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
+    <img src="docs/logo-light.svg" alt="Falix.js" height="72">
+  </picture>
+</p>
 
-A minimal real-time local clock built with Next.js.
+<p align="center">A minimal real-time local clock built with Next.js.</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/fichiers-dark.png">
+  <img src="docs/fichiers-light.png" alt="fichier">
+</picture>
+
+
 
 ## Features
 

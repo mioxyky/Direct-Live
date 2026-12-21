@@ -64,8 +64,8 @@ export default function Home() {
   return (
     <main className={fullscreen ? "page is-fullscreen" : "page"} onClick={fullscreen ? exitFullscreen : undefined} title={fullscreen ? "Cliquer pour quitter le plein écran" : undefined}>
       <header className="brand">
-        <img src="/logo.svg?v=2" alt="" width="42" height="42" />
-        <span>Direct Live</span>
+        <img className="wordmark wordmark-light" src="/logo-light.svg" alt="Direct Live" />
+        <img className="wordmark wordmark-dark" src="/logo-dark.svg" alt="Direct Live" />
       </header>
       <DisplayControls fullscreen={fullscreen} setFullscreen={setFullscreen} />
       <section className="clock" aria-label="Horloge locale">
@@ -85,6 +85,7 @@ export default function Home() {
     </main>
   );
 }
+
 
 
 
